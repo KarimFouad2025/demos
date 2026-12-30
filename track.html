@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تتبع شحنة — مؤسسة الفارس للتخليص الجمركي</title>
+<link rel="stylesheet" href="clearance.css">
+</head>
+<body>
+<div class="badge-demo">نموذج توضيحي</div>
+<div class="navgap"></div>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">ف</div>
+      <div><b>مؤسسة الفارس للتخليص الجمركي</b><small>تتبع الشحنات</small></div>
+    </div>
+    <nav class="links"><a href="clearance.html">الرئيسية</a><a href="index.html#services">خدماتنا</a><a href="index.html#ports">المنافذ</a></nav>
+    <a class="btn btn-wa" href="index.html#contact">تواصل واتساب</a>
+  </div>
+</header>
+
+<section>
+  <div class="wrap" style="max-width:760px">
+    <h2>تتبع شحنتك</h2>
+    <p class="sub">اكتب رقم الشحنة اللي وصلك من المكتب.</p>
+    <div class="card-track">
+      <div class="field">
+        <input type="text" id="no" placeholder="رقم الشحنة، مثال: 482910">
+        <button class="btn btn-primary" id="go">تتبع</button>
+      </div>
+      <div id="res" style="display:none">
+        <div style="margin-top:20px;padding:14px 16px;background:#f2f6fb;border:1px solid #e3e8ee;border-radius:12px">
+          <div style="font-size:13.5px;color:#5c6b7a">رقم الشحنة</div>
+          <div id="showno" style="font-weight:700;font-size:17px;color:#0e2a47"></div>
+        </div>
+        <ul class="tl" id="tl"></ul>
+      </div>
+    </div>
+    <p style="color:#5c6b7a;font-size:13.5px;margin-top:16px">الصفحة دي نموذج توضيحي — أي رقم بيعرض مراحل تجريبية.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><div>مؤسسة الفارس للتخليص الجمركي — نموذج توضيحي</div><div>البيانات تجريبية</div></div>
+</footer>
+
+<script>
+var stages=[
+  {t:"تم استلام المستندات",d:"٢٧ ديسمبر — ١١:١٥ ص"},
+  {t:"وصلت الشحنة المنفذ",d:"٢٨ ديسمبر — ٩:٤٠ ص"},
+  {t:"تم التخليص الجمركي",d:"٢٩ ديسمبر — ١:٢٠ م"},
+  {t:"سداد الرسوم",d:"٣٠ ديسمبر — ١٠:٠٥ ص"},
+  {t:"جاهزة للتسليم",d:"قيد التنفيذ"}
+];
+document.getElementById('go').addEventListener('click',function(){
+  var no=document.getElementById('no').value.trim()||'482910';
+  document.getElementById('showno').textContent=no;
+  var ul=document.getElementById('tl');ul.innerHTML='';
+  stages.forEach(function(s,i){
+    var li=document.createElement('li');
+    if(i<4) li.className='done';
+    li.innerHTML='<b>'+s.t+'</b><small>'+s.d+'</small>';
+    ul.appendChild(li);
+  });
+  document.getElementById('res').style.display='block';
+});
+</script>
+</body>
+</html>
